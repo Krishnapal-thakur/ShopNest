@@ -4,7 +4,7 @@ const sendEmail =require('../utils/sendEmail');
 
 
 //Create a new order
-
+console.log("CREATE ORDER API HIT");
 const createOrder =async (req,res) =>{
     try{
         const {items ,totalAmount, address,paymentId} =req.body;
@@ -27,9 +27,10 @@ const createOrder =async (req,res) =>{
             await sendEmail(req.user.email,'Order Created', message);
             res.status(201).json({ message: 'Order created successfully',order});
         }
-    } catch(error){
-        res.status(500).json({ message: 'Error creating order',error});
-    }
+    } catch (error) {
+    console.log("RAZORPAY ERROR:", error);
+    res.status(500).json({ message: error.message });
+}
 };
 
 const myOrders = async (req,res) =>{
